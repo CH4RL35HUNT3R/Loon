@@ -2,6 +2,7 @@
 #!desc=首页推荐只保留普通投稿视频
 #!author=kokoryh
 #!homepage=https://github.com/kokoryh/Sparkle
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png
 
 [Rewrite]
 response if ${url} ~= /^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\?/ then response.json.jq(`if (((.data? | type) == "object") and ((.data.items? | type) == "array")) then .data.items |= map(select((((.banner_item | (. != null and . != false and . != 0 and . != "")) | not) and ((.ad_info | (. != null and . != false and . != 0 and . != "")) | not) and (.card_goto == "av") and (.card_type as $t | (["small_cover_v2", "large_cover_single_v9", "large_cover_v1"] | index($t)) != null)))) else . end`)
